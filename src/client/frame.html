@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b31"><title>雪落河工 · 程序演示 · 非商业使用</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162439'/%3E%3Cpath fill='%23ffdfac' d='M32 5L38 26 58 32 38 38 32 59 26 38 6 32 26 26Z'/%3E%3C/svg%3E">
+<meta name="campus-chat" content="/api/room">
+<style>/*CSS*/</style>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<path id="ray" d="M0 0V-19M-3.6-16l3.6 3.6 3.6-3.6M-5-11l5 5 5-5"/>
+<symbol viewBox="-21 -21 42 42" id="crystal"><g stroke="currentColor" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+<use href="#ray"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(300)"/>
+<path d="M-5.2-3L0-6 5.2-3V3L0 6-5.2 3Z" fill="currentColor"/></g></symbol>
+</defs></svg>
+<main id="stage">
+<canvas id="canvas" tabindex="0" aria-label="独立演示雪场，拖动转向，用 WASD 行走或滑板，空格跳跃，按回车打开公屏"></canvas>
+<div id="labels"></div>
+<div id="hud">
+<!--FESTIVAL-->
+<div class="brand"><svg><use href="#crystal"/></svg><div><h1>雪落河工</h1><div>程序演示<span> · </span>独立雪场</div></div></div>
+<div id="skybar">
+<div class="bar" id="nature-switch" role="group" aria-label="光照">
+<button disabled id="old-nature" aria-pressed="false" title="冬日"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg><span>冬日</span></button>
+<button disabled id="new-nature" aria-pressed="true" title="平安夜"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><path d="M17 2v7m-3.5-3.5h7"/></svg><span>平安夜</span></button></div>
+<div class="bar">
+<button id="snow" title="切换雪量" disabled><svg><use href="#crystal"/></svg><span id="amount">小雪</span></button>
+<button id="clean" disabled title="隐藏界面 · H" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M3 8V4h5M16 4h5v4M3 16v4h5M16 20h5v-4"/><circle cx="12" cy="12" r="4"/></svg></button>
+<button id="fullscreen" disabled title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 10V3h7M14 3h7v7M3 14v7h7m4 0h7v-7"/></svg></button>
+</div></div>
+<div id="places">
+<div class="card" id="transfer">
+<svg class="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+<select id="stop" aria-label="选择传送目的地" disabled></select>
+<button id="teleport" disabled>传送 <span>↗</span></button>
+</div>
+<details class="card" id="walk-map"><summary><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>地图</summary>
+<div class="map-frame"><canvas id="minimap" aria-label="北向上路线、当前位置与朝向"></canvas><span class="map-n">↑ N</span></div>
+<div class="map-key"><span>当前位置</span><button id="map-scale" aria-label="显示全图路线" disabled>全图</button></div><output id="position"></output></details></div>
+<details id="info" class="card"><summary>地物与尺度</summary>
+<select id="feature" aria-label="选择地物"></select><h2 id="name">独立雪场</h2><p id="measure"></p><p id="evidence"></p><button id="locate" disabled>定位到此处</button></details>
+<div id="north" title="地理北向">N<span id="needle">↑</span></div>
+<div id="playerbar">
+<div id="drive">
+<div id="speed" aria-live="off"><span id="pace"></span></div>
+<div class="bar" id="travel" role="group" aria-label="移动方式">
+ <button disabled id="walk" title="步行 · B" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="13.7" cy="4" r="1.9"/><path d="m6 13 1.7-4 4.4-1.9 3.4 4 3.6 1.3M12 8l-2 6.5 4.1 2.1 1.3 5.2M9.9 15.1l-1.7 3L4.1 21"/></svg><span>步行</span></button>
+ <button disabled id="board" title="切换滑板 · B" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.4 8.4q1 2.9 4.9 2.9h11.4q3.6 0 4.9-2.9M6.9 11.5v2.4m10.2-2.4v2.4"/><circle cx="6.8" cy="16" r="1.85"/><circle cx="17.2" cy="16" r="1.85"/></svg><span>滑板</span></button>
+</div></div>
+<nav class="bar" id="modes" aria-label="视角">
+ <button id="first" title="第一人称 · V" disabled>第一人称</button><button id="third" title="第三人称 · V" disabled>第三人称</button>
+ <i></i><button id="overview" title="鸟瞰雪场" disabled>鸟瞰</button><button id="plan" title="查看平面图" disabled>平面</button>
+</nav></div>
+<section id="social" aria-label="本地公屏">
+ <div id="echo" aria-live="polite" hidden></div>
+ <button id="chat-open" class="bar" aria-expanded="false" aria-controls="chat" title="本地公屏 · 按 Enter" disabled>
+   <svg viewBox="0 0 24 24"><path d="M6.5 17.6 3.6 21v-6C.2 7.7 6.1 3 12 3c6 0 10 3.5 10 8.2 0 4.9-4.7 8.3-10 8.3-2.5 0-4.2-.8-5.5-1.9Z"/><path d="M7.5 11.2h.1m4.35 0h.1m4.4 0h.1" stroke-width="2.3"/></svg>
+   公屏<i class="dot"></i><span id="presence">连接中</span><span id="neighbours" hidden></span><kbd>Enter</kbd><b id="unread" hidden></b>
+ </button>
+ <div id="chat" class="panel" hidden>
+   <header>
+    <strong>本地公屏</strong><i class="dot"></i><span id="connection" role="status"></span>
+    <button type="button" id="edit-name" title="修改我的昵称" aria-controls="rename">
+     <span id="my-name" dir="auto"></span>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15.9 12.5-12.5a2 2 0 0 1 2.8 0l1.3 1.3a2 2 0 0 1 0 2.8L8.1 20 3 21Z M14 6l4 4"/></svg>改名
+    </button>
+    <button id="chat-close" title="关闭 · Esc" aria-label="关闭公屏">×</button>
+   </header>
+   <div id="bubble-list" role="log" aria-label="聊天消息" aria-relevant="additions"><div id="welcome">本房间内消息公开可见，请勿透露个人信息。</div></div>
+   <p id="feedback" role="status"></p>
+   <form id="compose" autocomplete="off">
+    <input id="say" type="text" maxlength="140" placeholder="和大家打个招呼…" aria-label="聊天内容" enterkeyhint="send" spellcheck="false">
+    <button type="submit" title="发送" aria-label="发送消息" id="send"><svg viewBox="0 0 24 24"><path d="m3.5 4 17.2 8-17.2 8 2.3-8ZM6 12h14"/></svg></button>
+   </form>
+   <form id="rename" autocomplete="off" aria-label="修改我的昵称" hidden>
+    <input id="nickname" type="text" maxlength="12" placeholder="2–12 字" aria-label="新昵称，2 至 12 字" aria-describedby="feedback" enterkeyhint="done" spellcheck="false" autocapitalize="off">
+    <button type="button" id="cancel-name">取消</button>
+    <button type="submit" id="save-name">保存</button>
+   </form>
+ </div>
+</section>
+<footer>
+<div id="help">
+<span class="walk-help">WASD 移动　·　Shift 加速　·　空格 跳跃　·　B 滑板　·　V 视角　·　H 隐藏界面　·　Esc 释放鼠标</span>
+<span class="orbit-help">拖动观察　·　滚轮或双指缩放　·　点选地物查看尺寸</span>
+</div>
+<div class="credits">
+ <button id="credit-toggle" type="button" aria-label="月栖的作者介绍及联系方式" aria-expanded="false" aria-controls="credit-panel" title="作者介绍及联系方式" disabled>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 15.4A9.1 9.1 0 0 1 8.6 4.2a8.5 8.5 0 1 0 11.2 11.2Z"/><path d="M16.5 2.5v7m-3.5-3.5h7M21 10v3m-1.5-1.5h3"/></svg>
+   <span>© 2026 月栖<span class="credit-full"> · 原创校园漫游作品</span></span>
+   <svg class="credit-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 8 4-4 4 4"/></svg>
+ </button>
+</div>
+<aside id="credit-panel" hidden aria-labelledby="credit-title">
+ <header>
+  <h2 id="credit-title">© 2026 月栖 · 原创校园漫游作品</h2>
+  <button id="credit-close" type="button" aria-label="关闭作者介绍" title="关闭 · Esc">×</button>
+ </header>
+ <p>这里是程序示例，场地由代码生成。欢迎来原作逛逛校园。</p>
+ <div class="credit-contact"><a href="https://haitwalk.cn/" target="_blank" rel="noopener noreferrer">访问原作，查看作者联系方式 ↗</a></div>
+ <small>本项目为学生个人原创作品，非学校官方网站。程序仅供非商业使用。</small>
+</aside>
+</footer></div>
+<div class="pad move" aria-label="移动"><button data-move="KeyW" aria-label="前">↑</button><button data-move="KeyA" aria-label="左">←</button><button data-move="KeyS" aria-label="后">↓</button><button data-move="KeyD" aria-label="右">→</button></div>
+<div class="pad tools" aria-label="移动动作"><button data-move="ShiftLeft">加速</button><button disabled id="jump" title="跳跃 · 空格" aria-keyshortcuts="Space"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 11l6-6 6 6M12 5v12M5 20h14"/></svg>跳跃</button></div>
+<button id="restore" class="card" title="显示界面 · H" aria-label="显示界面"><svg><use href="#crystal"/></svg></button>
+<div id="loading" role="status"><div class="splash"></div><svg><use href="#crystal"/></svg><h2>雪落河工</h2><small>程 序 演 示　 /　 独 立 雪 场</small><span>正在准备雪场…</span></div>
+</main>

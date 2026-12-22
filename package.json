@@ -1,0 +1,23 @@
+{
+  "name": "haitwalk",
+  "version": "4.0.0",
+  "description": "雪落河工 · 校园漫游程序的独立示例，仅限非商业使用",
+  "author": "月栖",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=22.14" },
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "three": "0.180.0",
+    "ws": "8.23.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

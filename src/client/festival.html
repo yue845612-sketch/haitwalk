@@ -1,0 +1,61 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="gift-ico" viewBox="0 0 36 36">
+ <path fill="#c94650" d="M5 17h26v13q0 2-2 2H7q-2 0-2-2Z"/><path fill="#912942" d="M5 17h26v4H5Z"/>
+ <path fill="#ff7464" d="M3 12h30v6H3z"/><path fill="#ffdb87" d="M15.4 12h5.2v20h-5.2z"/>
+ <path stroke="#ffd479" stroke-width="2.8" fill="none" d="M18 12C17 5 10 1 8 6S12 12 18 12C19 5 26 1 28 6S24 12 18 12Z"/>
+ <path fill="#fff4cd" d="m10 22 1 2 2 1-2 1-1 2-1-2-2-1 2-1zm15 4 1 1 1 1-1 1-1 1-1-1-1-1 1-1Z"/>
+</symbol>
+<symbol id="snow-ico" viewBox="0 0 36 36">
+ <circle cx="21" cy="17" r="12" fill="#9dcae9"/><circle cx="20" cy="15" r="10.6" fill="#edfaff"/>
+ <circle cx="17" cy="11.5" r="3.6" fill="white"/><g stroke="#bddff8" stroke-width="1.7" fill="none"><path d="M3 14h3M1 19h5M5 24h3M15 30h3"/><circle cx="10" cy="6" r="1"/><circle cx="27" cy="30" r="1"/></g>
+ <path stroke="#92bfdc" stroke-width="1.35" d="m20 12 3 9m-6-5 9 1m-8 3 7-7"/>
+</symbol>
+<symbol id="ice-star" viewBox="0 0 24 24"><path d="M12 1q1 10 10 11-9 1-10 11Q11 13 2 12q9-1 10-11" fill="currentColor"/></symbol>
+</defs></svg>
+<section id="festival" aria-label="圣诞活动">
+ <div id="fest-dock" class="bar">
+  <button disabled id="join-snow" aria-pressed="false" title="参加或退出雪仗 · F"><svg><use href="#snow-ico"/></svg><span>打雪仗</span><kbd>F</kbd></button>
+  <i></i>
+  <button disabled id="hunt" aria-expanded="false" aria-controls="gift-book" title="圣诞寻宝与换装 · G"><svg><use href="#gift-ico"/></svg>寻宝<b id="g-count">0/5</b></button>
+ </div>
+ <div id="snow-info" hidden><span class="s-team"></span><span class="s-hits" aria-label="积雪"></span><small></small><button id="s-practice" hidden title="投雪球堆雪人 · T">堆雪人练习</button></div>
+ <button id="g-guide" hidden title="取消追踪"><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 17 3 21Z" fill="currentColor"/></svg><span></span><i>×</i></button>
+</section>
+<section id="gift-book" role="dialog" aria-label="圣诞寻宝" hidden>
+ <header>
+  <svg viewBox="0 0 360 115" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="g-sky" x2=".94" y2=".64"><stop stop-color="#12233e"/><stop offset=".58" stop-color="#284571"/><stop offset="1" stop-color="#b26d75"/></linearGradient>
+    <radialGradient id="g-glow"><stop stop-color="#ffda86" stop-opacity=".74"/><stop offset="1" stop-color="#fff1c1" stop-opacity="0"/></radialGradient>
+    <g id="g-pine"><path d="M0 0-12 24-7 23-20 42-13 40-28 63Q0 73 28 63L13 40 20 42 7 23 12 24Z" fill="currentColor"/>
+    <path d="M0 0-12 24-4 19 4 21 12 24zM-10 29-20 42-2 36 12 41 20 42 10 29 9 34-4 30-12 34zM-15 47-28 63-8 57 14 64 28 63 14 56 5 57-12 52-18 55Z" fill="#d6eaff" opacity=".86"/></g>
+   </defs>
+   <path fill="url(#g-sky)" d="M0 0h360v115H0z"/><circle fill="url(#g-glow)" cx="221" cy="42" r="57"/>
+   <circle fill="#ffedb6" cx="221" cy="42" r="16"/><path fill="#b3bdd8" d="m117 95 86-48 36 19 39-32 82 23v58H117Z"/>
+   <path fill="#667faf" d="m66 104 130-39 68 7 72-26 24 36v33H66Z"/>
+   <g color="#3a567e"><use href="#g-pine" transform="translate(202 51)scale(.5)"/><use href="#g-pine" transform="translate(250 27)scale(.9)"/><use href="#g-pine" transform="translate(333 38)scale(.68)"/></g>
+   <path fill="#bbcce4" d="M61 115Q271 63 360 80V115Z"/>
+   <g color="#173858"><use href="#g-pine" transform="translate(235 53)scale(.67)"/><use href="#g-pine" transform="translate(344 23)scale(1.1)"/></g>
+   <use href="#g-pine" color="#144a50" transform="translate(290 21)scale(1.18)"/>
+   <path fill="none" stroke="#ffcd71" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5" d="M279 49Q289 54 301 43M273 67Q292 72 307 56M263 90Q295 90 314 74"/>
+   <circle fill="url(#g-glow)" cx="290" cy="21" r="22"/>
+   <path fill="#ffdf7a" d="m290 11 2.7 6 7 1-5 4.6 1 7-5.7-3-6 3 1-7-5-4.6 7-1Z"/>
+   <path fill="#e3eefc" d="M120 115q62-35 146-19 60 11 94-14v33Z"/>
+   <use href="#gift-ico" x="239" y="72" width="41" height="41"/><use href="#gift-ico" x="306" y="82" width="24" height="24"/>
+   <path stroke="#fff4d4" stroke-width="2.4" stroke-linecap="round" d="M30 13h0m46 5h0m23 72h0m11-78h0m43 6h0m7 48h0m35-29h0m17-19h0m27 7h0m24-10h0m6 40h0m43-37h0m8 14h0m16-18h0m-148 62h0m132 14h0"/>
+   <use href="#ice-star" x="171" y="25" width="12" height="12" color="#fff5c8"/>
+  </svg>
+  <div><span id="gift-day"></span><h2>圣诞寻宝</h2><small id="gift-progress"></small></div>
+  <button aria-label="收起寻宝册" id="g-close">×</button>
+ </header>
+ <div id="g-tabs"><button id="g-clues" aria-pressed="true">今日线索</button><button id="g-closet" aria-pressed="false">冬日衣橱</button></div>
+ <div id="g-list"></div><div id="g-looks" hidden></div>
+ <p id="g-foot"></p>
+</section>
+<div id="fest-play">
+ <div id="fest-fx" role="status" hidden></div>
+ <div id="s-frost" hidden><strong></strong><small></small></div>
+ <div id="s-power" hidden><span></span><i></i></div>
+ <button id="g-open" hidden><svg><use href="#gift-ico"/></svg>拆开礼盒 <kbd>E</kbd></button>
+ <button id="s-fire" hidden aria-label="按住蓄力，拖动瞄准，松手投雪球"><svg><use href="#snow-ico"/></svg>投掷</button>
+</div>
